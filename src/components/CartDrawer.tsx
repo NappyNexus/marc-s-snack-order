@@ -17,7 +17,7 @@ interface Props {
 }
 
 export function CartDrawer({ open, onClose, onOrderPlaced }: Props) {
-  const { items, updateQuantity, clearCart, completeReservations, totalPrice } = useCart();
+  const { items, changeQuantity, clearCart, completeReservations, totalPrice } = useCart();
   const [customerName, setCustomerName] = useState("");
   const [paymentMethod, setPaymentMethod] = useState("");
   const [sending, setSending] = useState(false);
@@ -100,14 +100,14 @@ export function CartDrawer({ open, onClose, onOrderPlaced }: Props) {
                 </div>
                 <div className="flex items-center gap-2">
                   <button
-                    onClick={() => updateQuantity(item.id, item.quantity - 1)}
+                    onClick={() => changeQuantity(item.id, -1)}
                     className="h-7 w-7 flex items-center justify-center rounded-md bg-card border hover:bg-muted transition-colors active:scale-95"
                   >
                     <Minus className="h-3.5 w-3.5" />
                   </button>
                   <span className="w-6 text-center font-bold text-sm tabular-nums">{item.quantity}</span>
                   <button
-                    onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                    onClick={() => changeQuantity(item.id, 1)}
                     className="h-7 w-7 flex items-center justify-center rounded-md bg-card border hover:bg-muted transition-colors active:scale-95"
                   >
                     <Plus className="h-3.5 w-3.5" />
